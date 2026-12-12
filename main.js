@@ -64,7 +64,6 @@
       [{ strokeDashoffset: from }, { strokeDashoffset: to }],
       { duration: Math.min(900, Math.max(320, len * 2.6)), easing: 'cubic-bezier(.45,0,.25,1)' }
     );
-    // The wake: copper brightens behind the pulse head, then settles to the lit level.
     const w = path.cloneNode();
     w.removeAttribute('id');
     w.setAttribute('class', 'wake');
@@ -119,65 +118,75 @@
     play(b.dataset.flow);
   }));
 
-  // Hovering a chip brightens every trace that touches it.
   svg.querySelectorAll('.chip').forEach((c) => {
     const near = [...svg.querySelectorAll(`.trace[data-a="${c.id}"], .trace[data-b="${c.id}"]`)];
     c.addEventListener('pointerenter', () => near.forEach((t) => t.classList.add('near')));
     c.addEventListener('pointerleave', () => near.forEach((t) => t.classList.remove('near')));
   });
 
-  // Run the chat flow once when the board first comes into view.
   const io = new IntersectionObserver((entries) => {
     if (entries.some((e) => e.isIntersecting)) {
       io.disconnect();
       setTimeout(() => { if (!touchedByUser) play('chat'); }, 450);
     }
-  }, { threshold: 0.5 });
+  }, { threshold: 0.45 });
   io.observe(svg);
 })();
 
-// Page interactions: cursor, tilt, screenshot switchers and viewer, copy email, local clock.
+// Navigation drawer, category filter pills, media switchers/viewer, copy email, local clock.
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = window.matchMedia('(pointer: fine)').matches;
 
-  // Dual-layer cursor: the dot follows the pointer, the ring trails it and grows over anything clickable.
-  if (fine && !reduce) {
-    const dot = document.querySelector('.cursor-dot');
-    const ring = document.querySelector('.cursor-ring');
-    let x = -100, y = -100, rx = x, ry = y, s = 1, target = 1;
-    document.documentElement.classList.add('has-cursor');
-    addEventListener('pointermove', (e) => {
-      x = e.clientX; y = e.clientY;
-      dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      const hot = e.target.closest('a, button, [role="button"], summary');
-      target = hot ? 1.8 : 1;
-      ring.classList.toggle('hover', !!hot);
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => { x = y = -100; });
-    (function frame() {
-      rx += (x - rx) * 0.18; ry += (y - ry) * 0.18; s += (target - s) * 0.2;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) scale(${s})`;
-      requestAnimationFrame(frame);
-    })();
-  }
-
-  // 3D tilt with a specular highlight that follows the pointer.
-  if (fine && !reduce) {
-    document.querySelectorAll('.tilt').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        el.style.setProperty('--mx', `${px * 100}%`);
-        el.style.setProperty('--my', `${py * 100}%`);
-        el.style.transition = 'transform .12s linear';
-        el.style.transform = `perspective(1000px) rotateX(${(0.5 - py) * 5}deg) rotateY(${(px - 0.5) * 5}deg)`;
-      });
-      el.addEventListener('pointerleave', () => { el.style.transition = ''; el.style.transform = ''; });
+  // Mobile nav drawer
+  const navToggle = document.getElementById('nav-toggle');
+  const navDrawer = document.getElementById('nav-drawer');
+  if (navToggle && navDrawer) {
+    const setDrawer = (open) => {
+      navDrawer.hidden = !open;
+      navToggle.setAttribute('aria-expanded', String(open));
+    };
+    navToggle.addEventListener('click', () => setDrawer(navDrawer.hidden));
+    navDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setDrawer(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !navDrawer.hidden) {
+        setDrawer(false);
+        navToggle.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!navDrawer.hidden && !e.target.closest('.nav-shell')) setDrawer(false);
     });
   }
 
-  // Media switchers, YouTube-style hover video preview, and multi-item viewer (<dialog> with prev/next + sound).
+  // Work category filter pills
+  const filterButtons = [...document.querySelectorAll('.filter-pill')];
+  const projectCards = [...document.querySelectorAll('.project-card')];
+  const gridCards = [...document.querySelectorAll('#showcase-grid .card')];
+
+  function applyFilter(cat) {
+    filterButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.filter === cat)));
+    projectCards.forEach((card) => {
+      const show = cat === 'all' || card.dataset.category === cat;
+      card.hidden = !show;
+      if (!show) {
+        const vid = card.querySelector('.preview-video');
+        if (vid) vid.pause();
+        const btn = card.querySelector('.shot-open');
+        if (btn) btn.classList.remove('is-playing');
+      }
+    });
+    const visibleGrid = gridCards.filter((c) => !c.hidden);
+    gridCards.forEach((c) => c.classList.toggle('is-solo-visible', visibleGrid.length === 1 && !c.hidden));
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+  });
+
+  // Media switchers, hover video preview, and multi-item viewer (<dialog> with prev/next + sound).
   const viewer = document.getElementById('viewer');
   const viewerImg = document.getElementById('viewer-img');
   const viewerVid = document.getElementById('viewer-video');
@@ -371,121 +380,197 @@
     });
   });
 
-  // Copy email.
+  // Copy email
   const copy = document.getElementById('copy-email');
   const status = document.getElementById('copy-status');
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(copy.dataset.email);
-      copy.textContent = 'Copied!';
-      status.textContent = 'Email address copied';
-    } catch {
-      copy.textContent = 'Copy failed';
-      status.textContent = 'Could not copy. Select the address to copy it.';
-    }
-    setTimeout(() => { copy.textContent = 'Copy'; }, 2000);
-  });
+  if (copy && status) {
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copy.dataset.email);
+        copy.textContent = 'Copied!';
+        status.textContent = 'Email address copied';
+      } catch {
+        copy.textContent = 'Copy failed';
+        status.textContent = 'Could not copy. Select the address to copy it.';
+      }
+      setTimeout(() => { copy.textContent = 'Copy Email'; }, 2000);
+    });
+  }
 
-  // Local clock (Thailand is one time zone, named Asia/Bangkok).
+  // Local clock (Asia/Bangkok, GMT+7)
   const time = document.getElementById('bkk-time');
-  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit' });
-  const tick = () => { const now = new Date(); time.textContent = fmt.format(now); time.dateTime = now.toISOString(); };
-  tick();
-  setInterval(tick, 15000);
+  if (time) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit' });
+    const tick = () => {
+      const now = new Date();
+      time.textContent = fmt.format(now);
+      time.dateTime = now.toISOString();
+    };
+    tick();
+    setInterval(tick, 15000);
+  }
 })();
 
-// Scroll motion: hero readings count up, sections rise in. Both skip reduced motion; content is visible without JS.
+// Scroll motion: hero readings count up, toolkit drop physics, sections rise in.
 (() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ease = (k) => 1 - Math.pow(1 - k, 3);
 
-  // "90.3%" counts 0 → 90.3; "164/172" counts the first number and keeps "/172".
   const countUp = (el) => {
     const m = el.textContent.match(/^(\d+(?:\.\d+)?)(.*)$/);
     if (!m || parseFloat(m[1]) === 0) return;
     const end = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length, rest = m[2], t0 = performance.now();
-    el.style.minWidth = `${el.offsetWidth}px`; // no width jitter while digits change
+    el.style.minWidth = `${el.offsetWidth}px`;
     (function tick(now) {
-      const k = Math.min(1, (now - t0) / 1200);
+      const k = Math.min(1, (now - t0) / 1100);
       el.textContent = (end * ease(k)).toFixed(dec) + rest;
       if (k < 1) requestAnimationFrame(tick);
     })(t0);
   };
   const counter = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { counter.unobserve(e.target); countUp(e.target); }
-  }), { threshold: 0.6 });
+  }), { threshold: 0.5 });
   document.querySelectorAll('.g-num').forEach((n) => counter.observe(n));
 
-  const targets = document.querySelectorAll('section:not(.hero) > h2, section:not(.hero) > .kicker, section:not(.hero) > .lede, .flagship, .bento .card, .side, .circuit, .skill-grid > *, .contact-copy, .contact-list');
+  // Toolkit sticker drop physics
+  const stage = document.getElementById('sticker-stage');
+  if (stage) {
+    const stickers = [...stage.querySelectorAll('.sticker')];
+    stickers.forEach((tile, i) => {
+      tile.style.transitionDelay = `${i * 45}ms`;
+    });
+    stage.classList.add('is-armed');
+    const dropObserver = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      dropObserver.disconnect();
+      stage.classList.add('is-dropped');
+      setTimeout(() => {
+        stickers.forEach((tile) => { tile.style.transitionDelay = '0ms'; });
+      }, stickers.length * 45 + 600);
+    }, { threshold: 0.2 });
+    dropObserver.observe(stage);
+  }
+
+  // Gentle scroll reveal for editorial sections (never traps elements above viewport)
+  const targets = [...document.querySelectorAll('.section-head-light, .fan-card, .work-header, .project-card, .pz > .kicker, .pz > h2, .pz > .lede, .circuit, .pz-grid > *, .toolkit-head, .about-card')];
+  const markRevealed = (el) => {
+    if (el.classList.contains('revealed')) return;
+    el.classList.add('revealed');
+    el.addEventListener('transitionend', () => el.style.removeProperty('--d'), { once: true });
+  };
   const reveal = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
     reveal.unobserve(e.target);
-    e.target.classList.add('revealed');
-    e.target.addEventListener('transitionend', () => e.target.style.removeProperty('--d'), { once: true }); // tilt reset shouldn't wait for the stagger
-  }), { rootMargin: '0px 0px -8% 0px' });
+    markRevealed(e.target);
+  }), { rootMargin: '0px 0px -4% 0px' });
+  const flushVisibleOrPassed = () => {
+    const cutoff = window.innerHeight * 0.98;
+    targets.forEach((el) => {
+      if (!el.classList.contains('revealed') && el.getBoundingClientRect().top < cutoff) {
+        reveal.unobserve(el);
+        markRevealed(el);
+      }
+    });
+  };
   targets.forEach((el) => {
     const i = [...el.parentElement.children].indexOf(el);
-    if (el.parentElement.matches('.bento, .skill-grid')) el.style.setProperty('--d', `${i * 70}ms`);
+    if (el.parentElement.matches('.fan-grid, .showcase-grid, .pz-grid, .about-grid')) {
+      el.style.setProperty('--d', `${Math.min(i, 3) * 65}ms`);
+    }
     el.classList.add('reveal');
     reveal.observe(el);
   });
-})();
+  flushVisibleOrPassed();
+  window.addEventListener('scroll', flushVisibleOrPassed, { passive: true });
+  window.addEventListener('hashchange', () => setTimeout(flushVisibleOrPassed, 60));
 
-// Ambient particles behind the page: slow drift, scroll parallax with inertia, a gentle push and faint links near the pointer.
-(() => {
-  const c = document.getElementById('bg-canvas');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!c || reduce.matches) return;
-  const ctx = c.getContext('2d');
-  const LINK = 120, PUSH = 140;
-  let w = 0, h = 0, pts = [], mx = -1e4, my = -1e4, lastY = scrollY, drift = 0, raf = 0;
+  // Motion.dev-style zero-dependency scroll choreography (RAF-throttled)
+  const progressBar = document.getElementById('scroll-progress');
+  const heroBand = document.querySelector('.hero-band');
+  const heroWatermark = document.querySelector('.hero-watermark');
+  const heroPortrait = document.querySelector('.hero-portrait');
+  const fanGrid = document.querySelector('.fan-grid');
+  const darkBand = document.querySelector('.dark-band');
+  let scrollRaf = 0;
 
-  const size = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    w = innerWidth; h = innerHeight;
-    c.width = w * dpr; c.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(80, Math.round((w * h) / 16000));
-    pts = Array.from({ length: n }, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16, z: 0.4 + Math.random() * 0.6,
-    }));
-  };
+  const updateScrollMotion = () => {
+    scrollRaf = 0;
+    const y = window.scrollY;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const p = Math.min(1, Math.max(0, y / maxScroll));
 
-  const frame = () => {
-    drift += ((scrollY - lastY) - drift) * 0.08; // inertia: particles lag behind fast scrolls
-    lastY = scrollY;
-    ctx.clearRect(0, 0, w, h);
-    for (const p of pts) {
-      p.x += p.vx; p.y += p.vy - drift * 0.12 * p.z;
-      const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
-      if (d < PUSH && d > 0.5) { const f = (1 - d / PUSH) * 0.8; p.x += (dx / d) * f; p.y += (dy / d) * f; }
-      if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
-      if (p.y < -10) p.y = h + 10; else if (p.y > h + 10) p.y = -10;
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
     }
-    ctx.lineWidth = 1;
-    for (let i = 0; i < pts.length; i++) {
-      const a = pts[i];
-      for (let j = i + 1; j < pts.length; j++) {
-        const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d > LINK) continue;
-        const near = Math.max(0, 1 - Math.hypot((a.x + b.x) / 2 - mx, (a.y + b.y) / 2 - my) / 220);
-        ctx.strokeStyle = `rgba(236, 72, 153, ${(1 - d / LINK) * (0.04 + near * 0.1)})`;
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+
+    // Hero dual-speed parallax scrub (desktop + mobile safe)
+    if (heroBand && y < heroBand.offsetHeight + 120) {
+      const hp = Math.min(1, Math.max(0, y / Math.max(1, heroBand.offsetHeight)));
+      if (heroWatermark) {
+        heroWatermark.style.transform = `translate(-50%, calc(-50% + ${(y * 0.16).toFixed(1)}px)) scale(${(1 + hp * 0.045).toFixed(4)})`;
       }
-      ctx.fillStyle = `rgba(244, 114, 182, ${0.12 + a.z * 0.16})`;
-      ctx.beginPath(); ctx.arc(a.x, a.y, 0.6 + a.z, 0, 6.283); ctx.fill();
+      if (heroPortrait) {
+        heroPortrait.style.transform = `translate3d(0, ${(y * 0.055).toFixed(1)}px, 0)`;
+      }
     }
-    raf = requestAnimationFrame(frame);
+
+    // 4 Fanned capability cards unfold smoothly as section enters viewport (desktop)
+    if (fanGrid && window.innerWidth > 1024) {
+      const r = fanGrid.getBoundingClientRect();
+      const fanP = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight * 0.62)));
+      fanGrid.style.setProperty('--fan-p', fanP.toFixed(3));
+    } else if (fanGrid) {
+      fanGrid.style.setProperty('--fan-p', '1');
+    }
+
+    // Dark-band top corner radius unfolds smoothly into full-bleed dark viewport
+    if (darkBand) {
+      const r = darkBand.getBoundingClientRect();
+      const baseRad = Math.min(44, Math.max(24, window.innerWidth * 0.035));
+      const unfold = Math.min(1, Math.max(0, r.top / (window.innerHeight * 0.45)));
+      darkBand.style.setProperty('--band-rad', `${(baseRad * unfold).toFixed(1)}px`);
+    }
   };
 
-  const start = () => { if (!raf && !document.hidden && !reduce.matches) raf = requestAnimationFrame(frame); };
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-  size(); start();
-  let resizing = 0;
-  addEventListener('resize', () => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(size); });
-  addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-  document.addEventListener('pointerleave', () => { mx = my = -1e4; });
-  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-  reduce.addEventListener('change', () => { if (reduce.matches) { stop(); ctx.clearRect(0, 0, w, h); } });
+  const scheduleScroll = () => {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollMotion);
+  };
+  updateScrollMotion();
+  window.addEventListener('scroll', scheduleScroll, { passive: true });
+  window.addEventListener('resize', scheduleScroll, { passive: true });
+
+  // Liquid Glass 3D cursor tilt + specular spotlight (.dark-band cards) & Magnetic CTAs
+  const fine = window.matchMedia('(pointer: fine) and (hover: hover)').matches;
+  const viewerDialog = document.getElementById('viewer');
+  if (fine) {
+    document.querySelectorAll('.tilt').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        if (viewerDialog && viewerDialog.open) return;
+        const r = el.getBoundingClientRect();
+        const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+        el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+        el.style.transition = 'transform 110ms linear, border-color 240ms ease, box-shadow 260ms ease';
+        el.style.transform = `perspective(1100px) rotateX(${((0.5 - py) * 4.4).toFixed(2)}deg) rotateY(${((px - 0.5) * 4.4).toFixed(2)}deg)`;
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transition = '';
+        el.style.transform = '';
+      });
+    });
+
+    // Subtle magnetic pull on primary CTA pills
+    document.querySelectorAll('.nav-cta, .hero-actions .btn, .cta-actions .btn').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = Math.max(-7, Math.min(7, (e.clientX - (r.left + r.width / 2)) * 0.16));
+        const dy = Math.max(-5, Math.min(5, (e.clientY - (r.top + r.height / 2)) * 0.18));
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
 })();
