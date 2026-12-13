@@ -86,12 +86,12 @@
         <div class="proof-strip" aria-labelledby="proof-title">
           <h2 class="proof-heading" id="proof-title">Measured readings</h2>
           <ul class="proof-grid">
-            <li><a class="proof-chip" href="#morplan"><span class="p-name">MorPlan</span><span class="p-num g-num">90.3%</span><span class="p-desc">top&#8209;5 Thai rule recall (145 Qs)</span></a></li>
+            <li><a class="proof-chip" href="#morplan" data-project="morplan"><span class="p-name">MorPlan</span><span class="p-num g-num">90.3%</span><span class="p-desc">top&#8209;5 Thai rule recall (145 Qs)</span></a></li>
             <li><a class="proof-chip" href="#project-z"><span class="p-name">Project Z</span><span class="p-num g-num">22/22</span><span class="p-desc">user stories, client sign&#8209;off</span></a></li>
-            <li><a class="proof-chip" href="#pingkhana"><span class="p-name">PingKhana</span><span class="p-num g-num">94.1%</span><span class="p-desc">closing dates, 34&#8209;passage blind run</span></a></li>
-            <li><a class="proof-chip" href="#factfit"><span class="p-name">ProofMyCV</span><span class="p-num g-num">164/172</span><span class="p-desc">made&#8209;up claims blocked, blind</span></a></li>
-            <li><a class="proof-chip" href="#harnkan"><span class="p-name">HarnKan</span><span class="p-num g-num">0</span><span class="p-desc">wrong auto&#8209;ticks on 60 slips</span></a></li>
-            <li><a class="proof-chip" href="#slipjot"><span class="p-name">SlipJot</span><span class="p-num g-num">0%</span><span class="p-desc">silent errors on held&#8209;out slips</span></a></li>
+            <li><a class="proof-chip" href="#pingkhana" data-project="pingkhana"><span class="p-name">PingKhana</span><span class="p-num g-num">94.1%</span><span class="p-desc">closing dates, 34&#8209;passage blind run</span></a></li>
+            <li><a class="proof-chip" href="#proofmycv" data-project="proofmycv"><span class="p-name">ProofMyCV</span><span class="p-num g-num">164/172</span><span class="p-desc">made&#8209;up claims blocked, blind</span></a></li>
+            <li><a class="proof-chip" href="#harnkan" data-project="harnkan"><span class="p-name">HarnKan</span><span class="p-num g-num">0</span><span class="p-desc">wrong auto&#8209;ticks on 60 slips</span></a></li>
+            <li><a class="proof-chip" href="#slipjot" data-project="slipjot"><span class="p-name">SlipJot</span><span class="p-num g-num">0%</span><span class="p-desc">silent errors on held&#8209;out slips</span></a></li>
           </ul>
         </div>
       </div>
@@ -206,7 +206,7 @@
         <div class="work-header">
           <p class="kicker">Five solo apps live · plus one school utility</p>
           <h2 id="work-title" class="display-dark">Shipped &amp; Measured</h2>
-          <p class="lede">Each card has a live link, numbers measured on a held-out or synthetic set, an honest status note, and public code on GitHub.</p>
+          <p class="lede">Select any project to inspect its 16s demo, refreshed screenshots, measured evals, and live links.</p>
 
           <div class="filter-bar" role="group" aria-label="Filter projects by category">
             <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All (6)</button>
@@ -216,233 +216,99 @@
           </div>
         </div>
 
-        <article class="flagship project-card tilt" id="morplan" data-category="flagship-ai" aria-labelledby="morplan-title">
-          <div class="fl-media gallery" data-title="MorPlan">
-            <button type="button" class="shot-open" data-mode="video" aria-label="Play MorPlan demo video or enlarge">
-              <img src="img/morplan-planner-1600.webp" srcset="img/morplan-planner-800.webp 800w, img/morplan-planner-1600.webp 1600w" sizes="(min-width: 1000px) 640px, 100vw" width="1600" height="1067" alt="MorPlan interactive demo: drag-and-drop course scheduling, clash detection, Thai rule Q&amp;A and curriculum setup.">
+        <div class="studio-grid" id="studio-grid">
+          <article class="project-tile project-card tilt" id="morplan" data-project="morplan" data-category="flagship-ai" aria-labelledby="morplan-title">
+            <div class="tile-media">
+              <img src="img/morplan-planner-1600.webp" srcset="img/morplan-planner-800.webp 800w, img/morplan-planner-1600.webp 1600w" sizes="(min-width: 1025px) 360px, (min-width: 640px) 46vw, 94vw" width="1600" height="1067" alt="MorPlan timetable planner with drag-and-drop courses and red clash alerts.">
               <video class="preview-video" muted loop playsinline preload="none" poster="img/morplan-planner-1600.webp" data-src="video/morplan-showcase.mp4" aria-hidden="true"></video>
-              <span class="yt-ui" aria-hidden="true">
-                <span class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                <span class="yt-pill">Hover to preview · Click for sound</span>
-                <span class="yt-dur">DEMO · 0:16</span>
-                <span class="yt-bar"><span></span></span>
-              </span>
-            </button>
-            <div class="switcher" role="group" aria-label="MorPlan media">
-              <button type="button" aria-pressed="true" data-type="video" data-video="video/morplan-showcase.mp4" data-poster="img/morplan-planner-1600.webp" data-src="img/morplan-planner-1600.webp" data-srcset="img/morplan-planner-800.webp 800w, img/morplan-planner-1600.webp 1600w" data-alt="MorPlan interactive demo: drag-and-drop course scheduling, clash detection, Thai rule Q&amp;A and curriculum setup.">Demo · 0:16</button>
-              <button type="button" aria-pressed="false" data-src="img/morplan-planner-1600.webp" data-srcset="img/morplan-planner-800.webp 800w, img/morplan-planner-1600.webp 1600w" data-alt="MorPlan week grid with 4 courses and 12 credits; 2 clashes are marked in red and an alert names the overlapping courses.">Planner</button>
-              <button type="button" aria-pressed="false" data-src="img/morplan-import-1600.webp" data-srcset="img/morplan-import-800.webp 800w, img/morplan-import-1600.webp 1600w" data-alt="MorPlan import: a course table pasted as text and read in the browser into courses, sections and times.">Import</button>
-              <button type="button" aria-pressed="false" data-src="img/morplan-drag-1600.webp" data-srcset="img/morplan-drag-800.webp 800w, img/morplan-drag-1600.webp 1600w" data-alt="Dragging a course in MorPlan: every section of it shows as a slot on the grid, and the slots that would clash are red.">Drag</button>
-              <button type="button" aria-pressed="false" data-src="img/morplan-compare-1600.webp" data-srcset="img/morplan-compare-800.webp 800w, img/morplan-compare-1600.webp 1600w" data-alt="MorPlan comparing plans A and B side by side by credits, clashes, free days and earliest and latest class, with a small timetable of each.">Compare</button>
-              <button type="button" aria-pressed="false" data-src="img/morplan-ask-1600.webp" data-srcset="img/morplan-ask-800.webp 800w, img/morplan-ask-1600.webp 1600w" data-alt="MorPlan answering a question about CMU regulations in Thai, citing the document title and page.">Rule Q&amp;A</button>
-              <button type="button" aria-pressed="false" data-src="img/morplan-curriculum-1600.webp" data-srcset="img/morplan-curriculum-800.webp 800w, img/morplan-curriculum-1600.webp 1600w" data-alt="MorPlan curriculum setup: pick the university, faculty, major and entry year from lists, and it finds the matching curriculum and study plan.">Curriculum</button>
+              <span class="tile-badge">FLAGSHIP</span>
+              <span class="tile-dur" aria-hidden="true">DEMO · 0:16</span>
+              <span class="tile-progress" aria-hidden="true"><span></span></span>
             </div>
-          </div>
-          <div class="fl-body">
-            <p class="kicker">Flagship · solo · Nov 2026</p>
-            <h3 id="morplan-title">MorPlan</h3>
-            <p class="tagline">Timetable planner and rule Q&amp;A for students at any Thai university.</p>
-            <dl class="readings">
-              <div><dt>of 145 answerable Thai rule questions find the right page in the top 5</dt><dd>90.3%</dd></div>
-              <div><dt>right call between answering and "not found" on a held&#8209;out split</dt><dd>78.8%</dd></div>
-            </dl>
-            <ul class="feat">
-              <li>Drag courses straight from the sticky search list or place them from the keyboard. Class, midterm, final and duplicate clashes show at once; plans A to E compare side by side and export to .ics or PNG.</li>
-              <li>Pick any of the 77 TCAS universities and your major for a curriculum degree-audit ring: what you passed, what is overdue and which electives fit. Course tables parse in the browser, never asking for registration passwords.</li>
-              <li>Ask regulations from a slide-out drawer on any page—every answer cites the document and page. Production runs BM25 at ~1 ms a question (hybrid search scored 91.7%, but its embedding model exceeded Vercel function limits).</li>
-            </ul>
-            <ul class="tags" aria-label="Stack">
-              <li>Next.js 16</li><li>TypeScript</li><li>Tailwind 4</li><li>dnd-kit</li><li>Supabase</li><li>Drizzle</li><li>Vitest + fast-check</li><li>Playwright</li>
-            </ul>
-            <p class="state"><span class="dot" aria-hidden="true"></span><span><strong>Status:</strong> live, no real users yet. The regulation PDFs are scanned and OCR sometimes misreads Thai digits, so every answer links to the original page.</span></p>
-            <div class="links">
-              <a class="btn btn-pink" href="https://morplan.vercel.app" rel="noopener">Open morplan.vercel.app<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
-              <a class="btn btn-dark-ghost" href="https://github.com/Vector033/MorPlan" rel="noopener">Source on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
+            <div class="tile-foot">
+              <div class="tile-row">
+                <h3 id="morplan-title"><button type="button" class="tile-trigger" data-project="morplan" aria-label="Open MorPlan case study">MorPlan</button></h3>
+                <span class="tile-proof">90.3% R@5</span>
+              </div>
+              <span class="tile-cue" aria-hidden="true">View case study ↗</span>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="flagship project-card tilt" id="pingkhana" data-category="flagship-ai" aria-labelledby="pingkhana-title">
-          <div class="fl-media gallery" data-title="PingKhana">
-            <button type="button" class="shot-open" data-mode="video" aria-label="Play PingKhana demo video or enlarge">
-              <img src="img/pingkhana-home-1280.webp" srcset="img/pingkhana-home-640.webp 640w, img/pingkhana-home-1280.webp 1280w" sizes="(min-width: 1000px) 640px, 100vw" width="1280" height="800" loading="lazy" alt="PingKhana interactive demo: dark mode toggle, tag filtering, announcement poster drawer and LINE QR reminder.">
+          <article class="project-tile project-card tilt" id="pingkhana" data-project="pingkhana" data-category="flagship-ai" aria-labelledby="pingkhana-title">
+            <div class="tile-media">
+              <img src="img/pingkhana-home-1280.webp" srcset="img/pingkhana-home-640.webp 640w, img/pingkhana-home-1280.webp 1280w" sizes="(min-width: 1025px) 360px, (min-width: 640px) 46vw, 94vw" width="1280" height="800" loading="lazy" alt="PingKhana home feed showing live scholarships, co-op calls, and deadline countdown.">
               <video class="preview-video" muted loop playsinline preload="none" poster="img/pingkhana-home-1280.webp" data-src="video/pingkhana-showcase.mp4" aria-hidden="true"></video>
-              <span class="yt-ui" aria-hidden="true">
-                <span class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                <span class="yt-pill">Hover to preview · Click for sound</span>
-                <span class="yt-dur">DEMO · 0:16</span>
-                <span class="yt-bar"><span></span></span>
-              </span>
-            </button>
-            <div class="switcher" role="group" aria-label="PingKhana media">
-              <button type="button" aria-pressed="true" data-type="video" data-video="video/pingkhana-showcase.mp4" data-poster="img/pingkhana-home-1280.webp" data-src="img/pingkhana-home-1280.webp" data-srcset="img/pingkhana-home-640.webp 640w, img/pingkhana-home-1280.webp 1280w" data-alt="PingKhana interactive demo: dark mode toggle, tag filtering, announcement poster drawer and LINE QR reminder.">Demo · 0:16</button>
-              <button type="button" aria-pressed="false" data-src="img/pingkhana-home-1280.webp" data-srcset="img/pingkhana-home-640.webp 640w, img/pingkhana-home-1280.webp 1280w" data-alt="PingKhana home page: scholarships, co-op, jobs and events that are open now, with a big countdown on the one closing soonest.">Home</button>
-              <button type="button" aria-pressed="false" data-src="img/pingkhana-drawer-1280.webp" data-srcset="img/pingkhana-drawer-640.webp 640w, img/pingkhana-drawer-1280.webp 1280w" data-alt="PingKhana announcement details: the poster, a short Thai summary, the closing date with days left, and buttons for Google Calendar, .ics and a LINE reminder.">Details</button>
-              <button type="button" aria-pressed="false" data-src="img/pingkhana-follow-1280.webp" data-srcset="img/pingkhana-follow-640.webp 640w, img/pingkhana-follow-1280.webp 1280w" data-alt="PingKhana follow page: tick the CMU, teacher and general news sources you want, without an account.">Follow</button>
-              <button type="button" aria-pressed="false" data-src="img/pingkhana-line-1280.webp" data-srcset="img/pingkhana-line-640.webp 640w, img/pingkhana-line-1280.webp 1280w" data-alt="PingKhana LINE bot replying with a carousel of open announcements, each with its closing date and a reminder button.">LINE</button>
-              <button type="button" aria-pressed="false" data-src="img/pingkhana-dark-1280.webp" data-srcset="img/pingkhana-dark-640.webp 640w, img/pingkhana-dark-1280.webp 1280w" data-alt="PingKhana in dark mode: filter chips and a grid of announcement cards with photos.">Dark mode</button>
+              <span class="tile-badge">FLAGSHIP</span>
+              <span class="tile-dur" aria-hidden="true">DEMO · 0:16</span>
+              <span class="tile-progress" aria-hidden="true"><span></span></span>
             </div>
-          </div>
-          <div class="fl-body">
-            <p class="kicker">Solo · web + LINE bot · Nov 2026</p>
-            <h3 id="pingkhana-title">PingKhana</h3>
-            <p class="tagline">Scholarship, co-op and job announcements with their deadlines, in one place and on LINE.</p>
-            <dl class="readings">
-              <div><dt>closing dates read right on 34 real held-out passages, first blind run</dt><dd>94.1%</dd></div>
-              <div><dt>announcements collected (22 Nov 2026)</dt><dd>611</dd></div>
-            </dl>
-            <ul class="feat">
-              <li>A FastAPI collector polls CMU faculty sites and education news hourly, obeys robots.txt, retries on 5xx/429 and merges cross-posted announcements. Anyone can submit a new public source link (admin-approved).</li>
-              <li>Gemini extracts closing dates from text, posters and PDFs with a rule-based fallback; on the blind held-out set, rules beat Gemini 94.1% to 91.2%.</li>
-              <li>Supports zero-flash dark mode, pack/tag/status filters, quick-preview drawer with Google Calendar / .ics / LINE QR modal, and 3-day + 1-day LINE reminders within the 300-push free tier.</li>
-            </ul>
-            <ul class="tags" aria-label="Stack">
-              <li>Python 3.12</li><li>FastAPI</li><li>SQLAlchemy 2</li><li>PostgreSQL</li><li>Next.js 16</li><li>LINE LIFF</li><li>Gemini</li><li>pytest</li>
-            </ul>
-            <p class="state"><span class="dot" aria-hidden="true"></span><span><strong>Status:</strong> live, not opened to real users yet.</span></p>
-            <div class="links">
-              <a class="btn btn-pink" href="https://pingkhana.vercel.app" rel="noopener">Open pingkhana.vercel.app<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
-              <a class="btn btn-dark-ghost" href="https://github.com/Vector033/PingKhana" rel="noopener">Source on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <div class="showcase-grid" id="showcase-grid">
-          <article class="card project-card tilt" id="factfit" data-category="flagship-ai" aria-labelledby="factfit-title">
-            <div class="gallery" data-title="ProofMyCV">
-              <button type="button" class="shot-open" data-mode="video" aria-label="Play ProofMyCV demo video or enlarge">
-                <img src="img/factfit-studio-1280.webp" srcset="img/factfit-studio-640.webp 640w, img/factfit-studio-1280.webp 1280w" sizes="(min-width: 1000px) 560px, 100vw" width="1280" height="800" loading="lazy" alt="ProofMyCV interactive demo: adding a verified fact, guard blocking an unsupported claim, reverting and previewing the resume.">
-                <video class="preview-video" muted loop playsinline preload="none" poster="img/factfit-studio-1280.webp" data-src="video/proofmycv-showcase.mp4" aria-hidden="true"></video>
-                <span class="yt-ui" aria-hidden="true">
-                  <span class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                  <span class="yt-pill">Hover to preview · Click for sound</span>
-                  <span class="yt-dur">DEMO · 0:16</span>
-                  <span class="yt-bar"><span></span></span>
-                </span>
-              </button>
-              <div class="switcher" role="group" aria-label="ProofMyCV media">
-                <button type="button" aria-pressed="true" data-type="video" data-video="video/proofmycv-showcase.mp4" data-poster="img/factfit-studio-1280.webp" data-src="img/factfit-studio-1280.webp" data-srcset="img/factfit-studio-640.webp 640w, img/factfit-studio-1280.webp 1280w" data-alt="ProofMyCV interactive demo: adding a verified fact, guard blocking an unsupported claim, reverting and previewing the resume.">Demo · 0:16</button>
-                <button type="button" aria-pressed="false" data-src="img/factfit-studio-1280.webp" data-srcset="img/factfit-studio-640.webp 640w, img/factfit-studio-1280.webp 1280w" data-alt="ProofMyCV bullet studio: three drafted résumé bullets, two marked Traceable and one marked Blocked because its number and a tool name are not in the cited facts.">Bullets</button>
-                <button type="button" aria-pressed="false" data-src="img/factfit-application-1280.webp" data-srcset="img/factfit-application-640.webp 640w, img/factfit-application-1280.webp 1280w" data-alt="ProofMyCV application view: an 83% fit score for a junior full-stack job, with each matched skill linked to the fact that backs it.">Fit score</button>
-                <button type="button" aria-pressed="false" data-src="img/factfit-factbank-1280.webp" data-srcset="img/factfit-factbank-640.webp 640w, img/factfit-factbank-1280.webp 1280w" data-alt="ProofMyCV fact bank: the résumé header and work entries written as short facts with their numbers and tools.">Fact bank</button>
-                <button type="button" aria-pressed="false" data-src="img/factfit-guard-1280.webp" data-srcset="img/factfit-guard-640.webp 640w, img/factfit-guard-1280.webp 1280w" data-alt="ProofMyCV guard sandbox: a draft bullet that mentions MongoDB is blocked because that tool is not in the cited fact.">Guard</button>
+            <div class="tile-foot">
+              <div class="tile-row">
+                <h3 id="pingkhana-title"><button type="button" class="tile-trigger" data-project="pingkhana" aria-label="Open PingKhana case study">PingKhana</button></h3>
+                <span class="tile-proof">94.1% dates</span>
               </div>
-            </div>
-            <h3 id="factfit-title">ProofMyCV</h3>
-            <p class="tagline">Tailors a résumé to each job posting without inventing facts. Formerly FactFit.</p>
-            <dl class="readings">
-              <div><dt>made-up claims blocked on a blind held-out set</dt><dd>164/172</dd></div>
-              <div><dt>honest bullets accepted on the same set</dt><dd>24/30</dd></div>
-            </dl>
-            <ul class="feat">
-              <li>Live fabrication guard blocks any bullet whose numbers or tools aren't in your facts, with 1-click revert.</li>
-              <li>Import a .docx/.pdf résumé or paste a job link, poster photo or text (SSRF&#8209;checked on every redirect).</li>
-              <li>Quick-add missing skills inline, reorder sections in a live preview modal and export a text-only ATS PDF.</li>
-            </ul>
-            <ul class="tags" aria-label="Stack"><li>Next.js 16</li><li>Supabase</li><li>Drizzle</li><li>Gemini</li><li>Vitest</li></ul>
-            <p class="state"><span class="dot" aria-hidden="true"></span><span><strong>Status:</strong> live with a demo account. Every eval case is fictional. I use it for my own applications.</span></p>
-            <div class="links">
-              <a class="btn btn-pink" href="https://proofmycv.vercel.app" rel="noopener">Open proofmycv.vercel.app<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
-              <a class="btn btn-dark-ghost" href="https://github.com/Vector033/ProofMyCV" rel="noopener">Source on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
+              <span class="tile-cue" aria-hidden="true">View case study ↗</span>
             </div>
           </article>
 
-          <article class="card project-card tilt" id="harnkan" data-category="fintech-ocr" aria-labelledby="harnkan-title">
-            <div class="gallery" data-title="HarnKan">
-              <button type="button" class="shot-open" data-mode="video" aria-label="Play HarnKan demo video or enlarge">
-                <img src="img/harnkan-desktop-1280.webp" srcset="img/harnkan-desktop-640.webp 640w, img/harnkan-desktop-1280.webp 1280w" sizes="(min-width: 1000px) 560px, 100vw" width="1280" height="800" loading="lazy" alt="HarnKan interactive demo: adding an expense, collapsing pairwise debts, reading a transfer slip and PromptPay QR.">
-                <video class="preview-video" muted loop playsinline preload="none" poster="img/harnkan-desktop-1280.webp" data-src="video/harnkan-showcase.mp4" aria-hidden="true"></video>
-                <span class="yt-ui" aria-hidden="true">
-                  <span class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                  <span class="yt-pill">Hover to preview · Click for sound</span>
-                  <span class="yt-dur">DEMO · 0:16</span>
-                  <span class="yt-bar"><span></span></span>
-                </span>
-              </button>
-              <div class="switcher" role="group" aria-label="HarnKan media">
-                <button type="button" aria-pressed="true" data-type="video" data-video="video/harnkan-showcase.mp4" data-poster="img/harnkan-desktop-1280.webp" data-src="img/harnkan-desktop-1280.webp" data-srcset="img/harnkan-desktop-640.webp 640w, img/harnkan-desktop-1280.webp 1280w" data-alt="HarnKan interactive demo: adding an expense, collapsing pairwise debts, reading a transfer slip and PromptPay QR.">Demo · 0:16</button>
-                <button type="button" aria-pressed="false" data-src="img/harnkan-desktop-1280.webp" data-srcset="img/harnkan-desktop-640.webp 640w, img/harnkan-desktop-1280.webp 1280w" data-alt="HarnKan on a laptop: the trip's expense list on the left and who pays whom on the right, with transfers marked as received.">Trip</button>
-                <button type="button" aria-pressed="false" data-src="img/harnkan-qr-1280.webp" data-srcset="img/harnkan-qr-640.webp 640w, img/harnkan-qr-1280.webp 1280w" data-alt="HarnKan on a phone: a PromptPay QR code with 220 baht already filled in, ready to scan from a banking app.">PromptPay</button>
-                <button type="button" aria-pressed="false" data-src="img/harnkan-slip-1280.webp" data-srcset="img/harnkan-slip-640.webp 640w, img/harnkan-slip-1280.webp 1280w" data-alt="HarnKan after reading a transfer slip: amount, time and payee each match the debt, and the payment waits for the payee to confirm.">Slip check</button>
-                <button type="button" aria-pressed="false" data-src="img/harnkan-conflict-1280.webp" data-srcset="img/harnkan-conflict-640.webp 640w, img/harnkan-conflict-1280.webp 1280w" data-alt="HarnKan conflict sheet: two people edited the same expense at once, and the app shows both versions to choose from.">Conflict</button>
-              </div>
+          <article class="project-tile project-card tilt" id="proofmycv" data-project="proofmycv" data-category="flagship-ai" aria-labelledby="proofmycv-title">
+            <div class="tile-media">
+              <img src="img/proofmycv-landing-1280.webp" srcset="img/proofmycv-landing-640.webp 640w, img/proofmycv-landing-1280.webp 1280w" sizes="(min-width: 1025px) 360px, (min-width: 640px) 46vw, 94vw" width="1280" height="800" loading="lazy" alt="ProofMyCV landing page comparing an unchecked AI draft against a fact-checked résumé bullet.">
+              <video class="preview-video" muted loop playsinline preload="none" poster="img/proofmycv-landing-1280.webp" data-src="video/proofmycv-showcase.mp4" aria-hidden="true"></video>
+              <span class="tile-dur" aria-hidden="true">DEMO · 0:16</span>
+              <span class="tile-progress" aria-hidden="true"><span></span></span>
             </div>
-            <h3 id="harnkan-title">HarnKan</h3>
-            <p class="tagline">Splits trip costs in real time and reads the payment slip for you.</p>
-            <dl class="readings">
-              <div><dt>of 60 synthetic slips ticked as paid automatically</dt><dd>92%</dd></div>
-              <div><dt>wrong ticks on the same 60 slips</dt><dd>0</dd></div>
-            </dl>
-            <ul class="feat">
-              <li>Fewest transfers (exact DP up to 16 members, greedy above) with collapsible before/after breakdown.</li>
-              <li>EMVCo PromptPay QR, AI slip matching (salted ref hash only, image never saved), 1-tap confirm &amp; LINE summary share.</li>
-              <li>Offline PWA queue in IndexedDB plus side-by-side conflict resolution when two people edit at once.</li>
-            </ul>
-            <ul class="tags" aria-label="Stack"><li>Next.js 16</li><li>Supabase Realtime + RLS</li><li>PWA</li><li>IndexedDB</li><li>Playwright</li></ul>
-            <p class="state"><span class="dot" aria-hidden="true"></span><span><strong>Status:</strong> live and installable. Not used on a real trip yet.</span></p>
-            <div class="links">
-              <a class="btn btn-pink" href="https://harnkan-ten.vercel.app" rel="noopener">Open harnkan-ten.vercel.app<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
-              <a class="btn btn-dark-ghost" href="https://github.com/Vector033/HarnKan" rel="noopener">Source on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
+            <div class="tile-foot">
+              <div class="tile-row">
+                <h3 id="proofmycv-title"><button type="button" class="tile-trigger" data-project="proofmycv" aria-label="Open ProofMyCV case study">ProofMyCV</button></h3>
+                <span class="tile-proof">164/172 blocked</span>
+              </div>
+              <span class="tile-cue" aria-hidden="true">View case study ↗</span>
             </div>
           </article>
 
-          <article class="card project-card tilt" id="slipjot" data-category="fintech-ocr" aria-labelledby="slipjot-title">
-            <div class="gallery" data-title="SlipJot">
-              <button type="button" class="shot-open" data-mode="video" aria-label="Play SlipJot demo video or enlarge">
-                <img src="img/slipjot-dashboard-1280.webp" srcset="img/slipjot-dashboard-640.webp 640w, img/slipjot-dashboard-1280.webp 1280w" sizes="(min-width: 1000px) 560px, 100vw" width="1280" height="800" loading="lazy" alt="SlipJot interactive demo: uploading a bank slip, reviewing an unsure item, monthly spending dashboard and instant search.">
-                <video class="preview-video" muted loop playsinline preload="none" poster="img/slipjot-dashboard-1280.webp" data-src="video/slipjot-showcase.mp4" aria-hidden="true"></video>
-                <span class="yt-ui" aria-hidden="true">
-                  <span class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                  <span class="yt-pill">Hover to preview · Click for sound</span>
-                  <span class="yt-dur">DEMO · 0:16</span>
-                  <span class="yt-bar"><span></span></span>
-                </span>
-              </button>
-              <div class="switcher" role="group" aria-label="SlipJot media">
-                <button type="button" aria-pressed="true" data-type="video" data-video="video/slipjot-showcase.mp4" data-poster="img/slipjot-dashboard-1280.webp" data-src="img/slipjot-dashboard-1280.webp" data-srcset="img/slipjot-dashboard-640.webp 640w, img/slipjot-dashboard-1280.webp 1280w" data-alt="SlipJot interactive demo: uploading a bank slip, reviewing an unsure item, monthly spending dashboard and instant search.">Demo · 0:16</button>
-                <button type="button" aria-pressed="false" data-src="img/slipjot-dashboard-1280.webp" data-srcset="img/slipjot-dashboard-640.webp 640w, img/slipjot-dashboard-1280.webp 1280w" data-alt="SlipJot dashboard for one month: total spending, a bar for each day, spending by category and the most frequent payees.">Dashboard</button>
-                <button type="button" aria-pressed="false" data-src="img/slipjot-review-1280.webp" data-srcset="img/slipjot-review-640.webp 640w, img/slipjot-review-1280.webp 1280w" data-alt="SlipJot review queue: a slip with a field the reader was unsure about, highlighted for the user to check before saving.">Review</button>
-                <button type="button" aria-pressed="false" data-src="img/slipjot-expenses-1280.webp" data-srcset="img/slipjot-expenses-640.webp 640w, img/slipjot-expenses-1280.webp 1280w" data-alt="SlipJot expense list grouped by day, with a category on each payment and a total for each day.">Expenses</button>
-                <button type="button" aria-pressed="false" data-src="img/slipjot-landing-1280.webp" data-srcset="img/slipjot-landing-640.webp 640w, img/slipjot-landing-1280.webp 1280w" data-alt="SlipJot home page: a sample bank slip next to the expense it becomes, and a table of reading accuracy by bank for Gemini and on-device OCR.">Home</button>
-              </div>
+          <article class="project-tile project-card tilt" id="harnkan" data-project="harnkan" data-category="fintech-ocr" aria-labelledby="harnkan-title">
+            <div class="tile-media">
+              <img src="img/harnkan-desktop-1280.webp" srcset="img/harnkan-desktop-640.webp 640w, img/harnkan-desktop-1280.webp 1280w" sizes="(min-width: 1025px) 360px, (min-width: 640px) 46vw, 94vw" width="1280" height="800" loading="lazy" alt="HarnKan split desktop workspace with trip expenses on the left and settlement transfers on the right.">
+              <video class="preview-video" muted loop playsinline preload="none" poster="img/harnkan-desktop-1280.webp" data-src="video/harnkan-showcase.mp4" aria-hidden="true"></video>
+              <span class="tile-dur" aria-hidden="true">DEMO · 0:16</span>
+              <span class="tile-progress" aria-hidden="true"><span></span></span>
             </div>
-            <h3 id="slipjot-title">SlipJot</h3>
-            <p class="tagline">Photograph a bank slip and it logs the expense under the right category.</p>
-            <dl class="readings">
-              <div><dt>of held-out slips fully correct with on-device OCR</dt><dd>93%</dd></div>
-              <div><dt>silent errors: unsure slips go to a review queue</dt><dd>0%</dd></div>
-            </dl>
-            <ul class="feat">
-              <li>On-device OCR (~0.75 s) or Gemini reads slips; split-view review queue deletes images on confirm (PDPA).</li>
-              <li>Learned payee rules, then keywords, then an LLM: only 13 of 381 slips needed the LLM; 4-layer duplicate check.</li>
-              <li>Interactive 31-day bar &amp; category donut charts with budget alerts, instant search and UTF-8 BOM CSV export.</li>
-            </ul>
-            <ul class="tags" aria-label="Stack"><li>Next.js 16</li><li>Supabase</li><li>tesseract.js</li><li>Gemini</li><li>Recharts</li></ul>
-            <p class="state"><span class="dot" aria-hidden="true"></span><span><strong>Status:</strong> live with a demo account. Every number comes from synthetic slips.</span></p>
-            <div class="links">
-              <a class="btn btn-pink" href="https://slipjot.vercel.app" rel="noopener">Open slipjot.vercel.app<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
-              <a class="btn btn-dark-ghost" href="https://github.com/Vector033/SlipJot" rel="noopener">Source on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
+            <div class="tile-foot">
+              <div class="tile-row">
+                <h3 id="harnkan-title"><button type="button" class="tile-trigger" data-project="harnkan" aria-label="Open HarnKan case study">HarnKan</button></h3>
+                <span class="tile-proof">92% · 0 wrong</span>
+              </div>
+              <span class="tile-cue" aria-hidden="true">View case study ↗</span>
             </div>
           </article>
 
-          <article class="card project-card tilt" id="bmiprint" data-category="side-project" aria-labelledby="bmiprint-title">
-            <div class="gallery" data-title="BMI Print">
-              <button type="button" class="shot-open" aria-label="Enlarge screenshot"><img src="img/bmiprint-app-1280.webp" srcset="img/bmiprint-app-640.webp 640w, img/bmiprint-app-1280.webp 1280w" sizes="(min-width: 1000px) 560px, 100vw" width="1280" height="800" loading="lazy" alt="BMI Print with a sample class loaded: the class list on the left and an A5 report slip on the right with weight, height, BMI, eight fitness test results and a 1 to 5 score for each. Student names are placeholders."></button>
+          <article class="project-tile project-card tilt" id="slipjot" data-project="slipjot" data-category="fintech-ocr" aria-labelledby="slipjot-title">
+            <div class="tile-media">
+              <img src="img/slipjot-desktop-1280.webp" srcset="img/slipjot-desktop-640.webp 640w, img/slipjot-desktop-1280.webp 1280w" sizes="(min-width: 1025px) 360px, (min-width: 640px) 46vw, 94vw" width="1280" height="800" loading="lazy" alt="SlipJot monthly spending dashboard with 31-day bar chart, category donut, and top payees.">
+              <video class="preview-video" muted loop playsinline preload="none" poster="img/slipjot-desktop-1280.webp" data-src="video/slipjot-showcase.mp4" aria-hidden="true"></video>
+              <span class="tile-dur" aria-hidden="true">DEMO · 0:16</span>
+              <span class="tile-progress" aria-hidden="true"><span></span></span>
             </div>
-            <p class="kicker">Side project · built for a teacher · Nov 2026</p>
-            <h3 id="bmiprint-title">BMI Print</h3>
-            <p class="tagline">Fitness report slips for a school, printed from the sheet teachers already keep.</p>
-            <p class="side-intro">A PE teacher at Sacred Heart College Chiang Mai asked for it to replace copying test results onto slips by hand. Teachers there now use it to print the slips for their classes.</p>
-            <ul class="feat">
-              <li>Paste one Google Sheets link, or drop an Excel file, and pick any class tab from a list.</li>
-              <li>Works out BMI and scores each fitness test 1 to 5 against the ThaiHealth (สสส.) benchmark.</li>
-              <li>Prints two A5 slips per A4 sheet with a cut line, so it uses half the paper.</li>
-              <li>Student data stays in the browser. A blank template is there to download instead of sharing a filled one.</li>
-            </ul>
-            <ul class="tags" aria-label="Stack"><li>HTML + JavaScript</li><li>SheetJS</li><li>jsPDF</li><li>Vercel function</li></ul>
-            <div class="links">
-              <a class="btn btn-pink" href="https://bmiprint.vercel.app" rel="noopener">Open bmiprint.vercel.app<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
-              <a class="btn btn-dark-ghost" href="https://github.com/Vector033/BMI_print" rel="noopener">Source on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
+            <div class="tile-foot">
+              <div class="tile-row">
+                <h3 id="slipjot-title"><button type="button" class="tile-trigger" data-project="slipjot" aria-label="Open SlipJot case study">SlipJot</button></h3>
+                <span class="tile-proof">93% · 0% silent</span>
+              </div>
+              <span class="tile-cue" aria-hidden="true">View case study ↗</span>
+            </div>
+          </article>
+
+          <article class="project-tile project-card tilt" id="bmiprint" data-project="bmiprint" data-category="side-project" aria-labelledby="bmiprint-title">
+            <div class="tile-media">
+              <img src="img/bmiprint-app-1280.webp" srcset="img/bmiprint-app-640.webp 640w, img/bmiprint-app-1280.webp 1280w" sizes="(min-width: 1025px) 360px, (min-width: 640px) 46vw, 94vw" width="1280" height="800" loading="lazy" alt="BMI Print with a sample class loaded and an A5 ThaiHealth fitness slip ready to print.">
+            </div>
+            <div class="tile-foot">
+              <div class="tile-row">
+                <h3 id="bmiprint-title"><button type="button" class="tile-trigger" data-project="bmiprint" aria-label="Open BMI Print case study">BMI Print</button></h3>
+                <span class="tile-proof">Used in school</span>
+              </div>
+              <span class="tile-cue" aria-hidden="true">View case study ↗</span>
             </div>
           </article>
         </div>
@@ -681,28 +547,49 @@
     </div>
   </footer>
 
-  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
-    <div class="viewer-bar">
-      <div class="viewer-meta">
-        <strong id="viewer-title">MorPlan</strong>
-        <span class="mono-label" id="viewer-step">1 / 7</span>
+  <dialog class="case-modal" id="case-modal" aria-labelledby="case-title">
+    <header class="case-bar">
+      <div class="case-meta">
+        <p class="case-kicker" id="case-kicker">Flagship · Solo · Nov–Dec 2026</p>
+        <h2 id="case-title">MorPlan</h2>
       </div>
-      <form method="dialog"><button class="btn btn-dark-ghost small close" aria-label="Close">Close</button></form>
-    </div>
-    <div class="viewer-stage">
-      <button type="button" class="viewer-nav" id="viewer-prev" aria-label="Previous item (Left arrow)">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-      </button>
-      <div class="viewer-frame">
-        <img id="viewer-img" src="img/morplan-planner-1600.webp" width="1600" height="1067" loading="lazy" alt="">
-        <video id="viewer-video" controls playsinline preload="metadata" hidden></video>
+      <div class="case-controls">
+        <span class="mono-label" id="case-index">1 / 6</span>
+        <div class="case-nav-group" role="group" aria-label="Switch project">
+          <button type="button" class="case-nav" id="case-prev" aria-label="Previous project">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button type="button" class="case-nav" id="case-next" aria-label="Next project">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <form method="dialog"><button class="btn btn-dark-ghost small close" aria-label="Close case study">Close</button></form>
       </div>
-      <button type="button" class="viewer-nav" id="viewer-next" aria-label="Next item (Right arrow)">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
+    </header>
+
+    <div class="case-body" id="case-body">
+      <div class="case-media">
+        <div class="case-stage" id="case-stage">
+          <img id="case-img" src="img/morplan-planner-1600.webp" width="1600" height="1067" loading="lazy" alt="">
+          <video id="case-video" controls playsinline preload="metadata" hidden></video>
+          <button type="button" class="case-zoom" id="case-zoom" aria-pressed="false" aria-label="Enlarge screenshot view" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </button>
+        </div>
+        <p class="case-cap" id="case-cap"></p>
+        <div class="case-media-pills" id="case-media-pills" role="group" aria-label="Switch project media"></div>
+      </div>
+
+      <div class="case-detail" id="case-detail">
+        <p class="case-tagline" id="case-tagline"></p>
+        <dl class="readings" id="case-readings"></dl>
+        <p class="side-intro" id="case-intro" hidden></p>
+        <ul class="feat" id="case-bullets"></ul>
+        <ul class="tags" id="case-tags" aria-label="Stack"></ul>
+        <p class="state" id="case-status"></p>
+        <div class="links" id="case-links"></div>
+      </div>
     </div>
-    <p class="viewer-cap" id="viewer-cap"></p>
-    <div class="viewer-pills" id="viewer-pills" role="group" aria-label="Switch media in viewer"></div>
   </dialog>
 
   <script src="main.js" defer></script>

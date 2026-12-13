@@ -163,161 +163,427 @@
 
   // Work category filter pills
   const filterButtons = [...document.querySelectorAll('.filter-pill')];
-  const projectCards = [...document.querySelectorAll('.project-card')];
-  const gridCards = [...document.querySelectorAll('#showcase-grid .card')];
+  const projectTiles = [...document.querySelectorAll('.project-tile')];
 
   function applyFilter(cat) {
     filterButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.filter === cat)));
-    projectCards.forEach((card) => {
-      const show = cat === 'all' || card.dataset.category === cat;
-      card.hidden = !show;
+    projectTiles.forEach((tile) => {
+      const show = cat === 'all' || tile.dataset.category === cat;
+      tile.hidden = !show;
       if (!show) {
-        const vid = card.querySelector('.preview-video');
+        const vid = tile.querySelector('.preview-video');
         if (vid) vid.pause();
-        const btn = card.querySelector('.shot-open');
-        if (btn) btn.classList.remove('is-playing');
+        tile.classList.remove('is-playing');
       }
     });
-    const visibleGrid = gridCards.filter((c) => !c.hidden);
-    gridCards.forEach((c) => c.classList.toggle('is-solo-visible', visibleGrid.length === 1 && !c.hidden));
+    const visibleTiles = projectTiles.filter((t) => !t.hidden);
+    projectTiles.forEach((t) => t.classList.toggle('is-solo-visible', visibleTiles.length === 1 && !t.hidden));
   }
 
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
   });
 
-  // Media switchers, hover video preview, and multi-item viewer (<dialog> with prev/next + sound).
-  const viewer = document.getElementById('viewer');
-  const viewerImg = document.getElementById('viewer-img');
-  const viewerVid = document.getElementById('viewer-video');
-  const viewerTitle = document.getElementById('viewer-title');
-  const viewerStep = document.getElementById('viewer-step');
-  const viewerCap = document.getElementById('viewer-cap');
-  const viewerPills = document.getElementById('viewer-pills');
-  const viewerPrev = document.getElementById('viewer-prev');
-  const viewerNext = document.getElementById('viewer-next');
+  // Case-study data (synced with Dec 12-13, 2026 READMEs and PRODUCT.md)
+  const PROJECTS = [
+    {
+      id: 'morplan',
+      kicker: 'Flagship · Solo · Nov–Dec 2026',
+      title: 'MorPlan',
+      tagline: 'Timetable planner, curriculum tracker, and cited Thai regulation Q&A for any university in Thailand.',
+      readings: [
+        { value: '90.3%', label: 'of 145 answerable Thai rule questions find the right page in the top 5' },
+        { value: '78.8%', label: 'right call between answering and "not found" on a held\u2011out split' },
+      ],
+      bullets: [
+        'Drag courses onto the week grid or place from the keyboard; flags class, midterm, final, and duplicate clashes at once, compares plans A\u2013E side by side, and exports .ics or PNG.',
+        'Covers 77 TCAS universities and 859 faculties for degree\u2011audit tracking, and parses pasted registration tables in the browser without asking for passwords.',
+        'Regulation Q&A cites document title and page using BM25 (~1 ms/query, 97.9% R@10) after hybrid search exceeded Vercel function limits; isolated morplan.* Postgres schema with RLS, nonce CSP, SSRF .ac.th/.edu guard, and PDPA erasure.',
+        'Static landing/about routes serve from Vercel Edge with client session sync, a 5 s DB pool timeout, and offline CMU corpus fallback if the DB stalls.',
+      ],
+      tags: ['Next.js 16', 'TypeScript', 'Tailwind 4', 'dnd-kit', 'Supabase (morplan.*)', 'Drizzle', 'Vitest + fast-check', 'Playwright'],
+      status: 'live, no real users yet. Scanned regulation PDFs can misread Thai digits under OCR, so every answer links straight to the original PDF page.',
+      links: [
+        { label: 'Open morplan.vercel.app', href: 'https://morplan.vercel.app', primary: true },
+        { label: 'Source on GitHub', href: 'https://github.com/Vector033/MorPlan' },
+      ],
+      media: [
+        { label: 'Demo · 0:16', type: 'video', video: 'video/morplan-showcase.mp4', poster: 'img/morplan-planner-1600.webp', alt: 'MorPlan interactive demo: drag-and-drop course scheduling, clash detection, Thai rule Q&A, and curriculum setup.' },
+        { label: 'Planner', src: 'img/morplan-planner-1600.webp', alt: 'MorPlan week grid with 4 courses and 12 credits; 2 clashes are marked in red and an alert names the overlapping courses.' },
+        { label: 'Drag', src: 'img/morplan-drag-1600.webp', alt: 'Dragging a course in MorPlan: every section shows as a slot on the grid, and conflicting slots appear in red.' },
+        { label: 'Compare', src: 'img/morplan-compare-1600.webp', alt: 'MorPlan comparing plans A and B side by side by credits, clashes, free days, and earliest/latest class.' },
+        { label: 'Import', src: 'img/morplan-import-1600.webp', alt: 'MorPlan import: a course table pasted as text and parsed in the browser into courses, sections, and times.' },
+        { label: 'Rule Q&A', src: 'img/morplan-ask-1600.webp', alt: 'MorPlan answering a question about CMU regulations in Thai, citing the document title and page.' },
+        { label: 'Curriculum', src: 'img/morplan-curriculum-1600.webp', alt: 'MorPlan curriculum setup: pick university, faculty, major, and entry year from TCAS lists.' },
+      ],
+    },
+    {
+      id: 'pingkhana',
+      kicker: 'Flagship · Solo · Web + LINE · Nov–Dec 2026',
+      title: 'PingKhana',
+      tagline: 'Collects Thai university scholarships, co\u2011op calls, and job posts with closing\u2011date reminders on web and LINE.',
+      readings: [
+        { value: '94.1%', label: 'closing dates read right on 34 real held\u2011out passages, first blind run' },
+        { value: '611', label: 'announcements collected across 13 public sources (22 Nov eval run)' },
+      ],
+      bullets: [
+        'FastAPI collector polls 13 CMU and education sites hourly, obeys robots.txt, retries on 5xx/429, deduplicates cross\u2011posts, and accepts SSRF\u2011checked community source links.',
+        'Gemini extracts Thai summaries and dates from text, posters, and PDFs with an offline rule fallback; on the blind held\u2011out set, rules beat Gemini 94.1% to 91.2%.',
+        'Migrated from Neon to Supabase Postgres (ap-southeast-1, Session Pooler :5432, RLS) with Vercel Blob snapshot fallback + revalidateTag so public feeds survive DB outages.',
+        'Singapore\u2011pinned CDN caching, Vercel Edge Firewall + robots.ts blocking 16 AI crawlers, and 3\u2011day / 1\u2011day LINE OA (@524osura) reminders inside the 300\u2011push free quota.',
+      ],
+      tags: ['Python 3.12', 'FastAPI', 'SQLAlchemy 2', 'Supabase (Postgres)', 'Vercel Blob', 'Next.js 16', 'LINE LIFF', 'Gemini', 'pytest'],
+      status: 'live, not opened to real users yet.',
+      links: [
+        { label: 'Open pingkhana.vercel.app', href: 'https://pingkhana.vercel.app', primary: true },
+        { label: 'Source on GitHub', href: 'https://github.com/Vector033/PingKhana' },
+      ],
+      media: [
+        { label: 'Demo · 0:16', type: 'video', video: 'video/pingkhana-showcase.mp4', poster: 'img/pingkhana-home-1280.webp', alt: 'PingKhana interactive demo: dark mode toggle, tag filtering, announcement poster drawer, and LINE QR reminder.' },
+        { label: 'Home', src: 'img/pingkhana-home-1280.webp', alt: 'PingKhana home page: open scholarships, co-op calls, and jobs with live countdown on the soonest deadline.' },
+        { label: 'Drawer', src: 'img/pingkhana-drawer-1280.webp', alt: 'PingKhana quick-preview drawer in dark mode with Thai summary, poster, Google Calendar / .ics, and LINE reminder.' },
+        { label: 'Grid Dark', src: 'img/pingkhana-dark-1280.webp', alt: 'PingKhana poster grid in dark mode with 2-row filter bar and urgent count badge.' },
+        { label: 'Teacher News', src: 'img/pingkhana-teacher-1280.webp', alt: 'PingKhana news zone filtered to the teacher and education pack.' },
+        { label: 'Add Source', src: 'img/pingkhana-addsource-1280.webp', alt: 'PingKhana community source submission form with SSRF URL checks.' },
+        { label: 'LINE Bot', src: 'img/pingkhana-line-1280.webp', alt: 'PingKhana LINE Official Account replying with a carousel of open announcements and reminder buttons.' },
+      ],
+    },
+    {
+      id: 'proofmycv',
+      kicker: 'Solo · Applied AI · Nov–Dec 2026',
+      title: 'ProofMyCV',
+      tagline: 'Tailors a r\u00e9sum\u00e9 to each job posting without inventing facts. Formerly FactFit.',
+      readings: [
+        { value: '164/172', label: 'made\u2011up claims blocked on a blind held\u2011out set' },
+        { value: '24/30', label: 'honest bullets accepted on the same set' },
+      ],
+      bullets: [
+        'Deterministic code guard blocks any draft bullet whose numbers, units, or tools cannot be traced to your cited facts, with 1\u2011click revert and A4 ATS PDF export.',
+        'Imports .docx/.pdf r\u00e9sum\u00e9s in memory or reads job postings from text, SSRF\u2011checked links, or poster photos; Gemini reached 82.8% required\u2011skill recall vs 70.5% rule\u2011based.',
+        'Static public landing and /privacy pages on Vercel Edge, cookie\u2011gated session proxy, cached /api/health, and daily keepalive cron.',
+        'Isolated factfit schema with Postgres RLS, strict CSP/HSTS headers, <untrusted_*> prompt delimiters, HMAC rate limits, and self\u2011serve PDPA data export and erasure.',
+      ],
+      tags: ['Next.js 16', 'TypeScript', 'Supabase', 'Drizzle', 'Gemini', 'React PDF', 'Vitest'],
+      status: 'live with a shared fictional demo account ("Try Live Demo"). Every eval case is fictional; I use it for my own applications.',
+      links: [
+        { label: 'Open proofmycv.vercel.app', href: 'https://proofmycv.vercel.app', primary: true },
+        { label: 'Source on GitHub', href: 'https://github.com/Vector033/ProofMyCV' },
+      ],
+      media: [
+        { label: 'Demo · 0:16', type: 'video', video: 'video/proofmycv-showcase.mp4', poster: 'img/proofmycv-landing-1280.webp', alt: 'ProofMyCV interactive demo: adding a verified fact, guard blocking an unsupported claim, reverting, and previewing the resume.' },
+        { label: 'Landing', src: 'img/proofmycv-landing-1280.webp', alt: 'ProofMyCV landing page comparing an unchecked AI draft against a traceable bullet backed by the Fact Bank.' },
+        { label: 'Bullet Studio', src: 'img/proofmycv-studio-1280.webp', alt: 'ProofMyCV bullet studio showing traceable bullets vs a blocked draft claiming unverified tools or metrics.' },
+        { label: 'Fit Score', src: 'img/proofmycv-application-1280.webp', alt: 'ProofMyCV application view mapping weighted required and preferred job skills against verified facts.' },
+        { label: 'Fact Bank', src: 'img/proofmycv-factbank-1280.webp', alt: 'ProofMyCV fact bank listing concrete projects, numbers, and tools.' },
+        { label: 'Guard Sandbox', src: 'img/proofmycv-guard-1280.webp', alt: 'ProofMyCV live guard sandbox blocking a draft mentioning MongoDB when it is absent from cited facts.' },
+        { label: 'ATS Preview', src: 'img/proofmycv-preview-1280.webp', alt: 'ProofMyCV single-column A4 resume preview modal with Education-first toggle.' },
+      ],
+    },
+    {
+      id: 'harnkan',
+      kicker: 'Solo · FinTech & PWA · Nov–Dec 2026',
+      title: 'HarnKan',
+      tagline: 'Splits trip costs in real time, settles with the fewest transfers, and checks Thai bank slips.',
+      readings: [
+        { value: '92%', label: 'of 60 synthetic slips ticked as paid automatically' },
+        { value: '0', label: 'wrong auto\u2011ticks on the same 60 slips' },
+      ],
+      bullets: [
+        'Exact satang math and subset\u2011DP settlement minimize transfer count (verified against brute force), paired with pre\u2011filled EMVCo PromptPay QR and 1\u2011tap receiver confirmation.',
+        'Client\u2011only interactive /demo sandbox (zero DB, zero Auth) lets anyone test trip splitting immediately; backed by 152 unit tests plus a DB RLS and PDPA test suite.',
+        'Offline PWA queue in IndexedDB with side\u2011by\u2011side edit conflict resolution and Supabase Realtime sync across phones.',
+        'Edge CSP + nonce proxy, single\u2011use jti HMAC slip\u2011claim tokens, salted slip ref hashes (images stay in RAM only), 3\u2011layer keepalive, and PDPA erasure preserving trip_bans and rate limits.',
+      ],
+      tags: ['Next.js 16', 'Supabase Realtime + RLS', 'PWA', 'IndexedDB', 'Vitest', 'Playwright'],
+      status: 'live and installable, with a client-only /demo sandbox. Not used on a real trip yet.',
+      links: [
+        { label: 'Open harnkan-ten.vercel.app', href: 'https://harnkan-ten.vercel.app', primary: true },
+        { label: 'Try /demo', href: 'https://harnkan-ten.vercel.app/demo' },
+        { label: 'Source on GitHub', href: 'https://github.com/Vector033/HarnKan' },
+      ],
+      media: [
+        { label: 'Demo · 0:16', type: 'video', video: 'video/harnkan-showcase.mp4', poster: 'img/harnkan-desktop-1280.webp', alt: 'HarnKan interactive demo: adding an expense, collapsing pairwise debts, reading a transfer slip, and PromptPay QR.' },
+        { label: 'Desktop', src: 'img/harnkan-desktop-1280.webp', alt: 'HarnKan split desktop layout: expense list on the left and fewest-transfer settlement on the right.' },
+        { label: '/demo Sandbox', src: 'img/harnkan-demo-1280.webp', alt: 'HarnKan client-only /demo sandbox running offline in the browser with sample Chiang Mai trip expenses.' },
+        { label: 'PromptPay QR', src: 'img/harnkan-qr-1280.webp', alt: 'HarnKan mobile PromptPay QR code pre-filled with 220 baht.' },
+        { label: 'Slip Check', src: 'img/harnkan-slip-1280.webp', alt: 'HarnKan transfer slip verification matching amount, time, and payee before receiver confirmation.' },
+        { label: 'Conflict', src: 'img/harnkan-conflict-1280.webp', alt: 'HarnKan versioned edit conflict picker showing two simultaneous edits side by side.' },
+      ],
+    },
+    {
+      id: 'slipjot',
+      kicker: 'Solo · OCR & FinTech · Nov–Dec 2026',
+      title: 'SlipJot',
+      tagline: 'Reads Thai bank transfer slips with on\u2011device OCR or Gemini and logs expenses into the right category.',
+      readings: [
+        { value: '93%', label: 'of held\u2011out synthetic slips fully correct with on\u2011device OCR' },
+        { value: '0%', label: 'silent errors: unsure slips go to a review queue' },
+      ],
+      bullets: [
+        'On\u2011device Thai OCR (~0.75 s) or Gemini Vision reads slips and routes uncertain fields to a split review queue; learned payee rules handled 96.6% of 381 synthetic slips (only 13 needed an LLM).',
+        '4\u2011layer duplicate check (SHA\u2011256, QR/ref, dHash, same\u2011minute collision), 31\u2011day spending & category charts, budget pace alerts, and UTF\u20118 BOM CSV export.',
+        'Static public landing and /privacy routes, CDN\u2011cached /api/health (4 s DB timeout), weekly keepalive cron resetting a 90\u2011day demo dataset, and 1\u2011click demo login.',
+        'Isolated slipjot schema on shared Supabase with RLS, per\u2011request nonce CSP, EXIF stripping, and immediate slip image deletion on confirm (PDPA).',
+      ],
+      tags: ['Next.js 16', 'Supabase (slipjot)', 'Drizzle', 'tesseract.js', 'Gemini', 'Recharts', 'Playwright'],
+      status: 'live with a 1-click rolling 90-day demo account. Every accuracy number comes from fictional synthetic slips.',
+      links: [
+        { label: 'Open slipjot.vercel.app', href: 'https://slipjot.vercel.app', primary: true },
+        { label: 'Source on GitHub', href: 'https://github.com/Vector033/SlipJot' },
+      ],
+      media: [
+        { label: 'Demo · 0:16', type: 'video', video: 'video/slipjot-showcase.mp4', poster: 'img/slipjot-desktop-1280.webp', alt: 'SlipJot interactive demo: uploading a bank slip, reviewing an unsure item, monthly spending dashboard, and instant search.' },
+        { label: 'Desktop', src: 'img/slipjot-desktop-1280.webp', alt: 'SlipJot desktop dashboard with monthly total, daily bar chart, category donut, and top payees.' },
+        { label: 'Mobile Home', src: 'img/slipjot-landing-1280.webp', alt: 'SlipJot mobile landing page showing slip-to-expense preview and bank accuracy benchmarks.' },
+        { label: 'Dashboard', src: 'img/slipjot-dashboard-1280.webp', alt: 'SlipJot mobile spending dashboard for one month.' },
+        { label: 'Review Queue', src: 'img/slipjot-review-1280.webp', alt: 'SlipJot review queue highlighting an uncertain OCR field for confirmation before deleting the slip image.' },
+        { label: 'Expenses', src: 'img/slipjot-expenses-1280.webp', alt: 'SlipJot mobile expense list grouped by day with category badges.' },
+      ],
+    },
+    {
+      id: 'bmiprint',
+      kicker: 'Side project · built for a teacher · Nov 2026',
+      title: 'BMI Print',
+      tagline: 'Fitness report slips for a school, printed from the sheet teachers already keep.',
+      intro: 'A PE teacher at Sacred Heart College Chiang Mai asked for it to replace copying test results onto slips by hand. Teachers there now use it to print the slips for their classes.',
+      bullets: [
+        'Paste one Google Sheets link, or drop an Excel file, and pick any class tab from a list.',
+        'Works out BMI and scores each fitness test 1 to 5 against the ThaiHealth (\u0e2a\u0e2a\u0e2a.) benchmark.',
+        'Prints two A5 slips per A4 sheet with a cut line, so it uses half the paper.',
+        'Student data stays in the browser. A blank template is there to download instead of sharing a filled one.',
+      ],
+      tags: ['HTML + JavaScript', 'SheetJS', 'jsPDF', 'Vercel function'],
+      status: 'used by PE teachers at Sacred Heart College Chiang Mai.',
+      links: [
+        { label: 'Open bmiprint.vercel.app', href: 'https://bmiprint.vercel.app', primary: true },
+        { label: 'Source on GitHub', href: 'https://github.com/Vector033/BMI_print' },
+      ],
+      media: [
+        { label: 'App Preview', src: 'img/bmiprint-app-1280.webp', alt: 'BMI Print with a sample class loaded: class list on the left and an A5 report slip on the right with weight, height, BMI, and ThaiHealth scores. Student names are placeholders.' },
+      ],
+    },
+  ];
 
-  let activeGallery = null;
-  let viewerIndex = 0;
-  let viewerToken = 0;
+  const PROJECT_MAP = new Map(PROJECTS.map((p) => [p.id, p]));
+  const ALIASES = { factfit: 'proofmycv' };
 
-  function stopViewerVideo() {
-    viewerToken++;
-    viewerVid.pause();
+  // Liquid Glass Split-Pane Case-Study Modal (<dialog id="case-modal">)
+  const modal = document.getElementById('case-modal');
+  const caseBody = document.getElementById('case-body');
+  const caseKicker = document.getElementById('case-kicker');
+  const caseTitle = document.getElementById('case-title');
+  const caseIndex = document.getElementById('case-index');
+  const casePrev = document.getElementById('case-prev');
+  const caseNext = document.getElementById('case-next');
+  const caseImg = document.getElementById('case-img');
+  const caseVid = document.getElementById('case-video');
+  const caseZoom = document.getElementById('case-zoom');
+  const caseCap = document.getElementById('case-cap');
+  const caseMediaPills = document.getElementById('case-media-pills');
+  const caseDetail = document.getElementById('case-detail');
+  const caseTagline = document.getElementById('case-tagline');
+  const caseReadings = document.getElementById('case-readings');
+  const caseIntro = document.getElementById('case-intro');
+  const caseBullets = document.getElementById('case-bullets');
+  const caseTags = document.getElementById('case-tags');
+  const caseStatus = document.getElementById('case-status');
+  const caseLinks = document.getElementById('case-links');
+
+  const extSvg = '<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg>';
+  let activeProjectIdx = 0;
+  let activeMediaIdx = 0;
+  let mediaToken = 0;
+  let lastTriggerEl = null;
+
+  function setZoom(on) {
+    if (!caseBody || !caseZoom) return;
+    caseBody.classList.toggle('is-zoomed', on);
+    caseZoom.setAttribute('aria-pressed', String(on));
   }
 
-  function renderViewerItem(idx, startAt = 0) {
-    if (!activeGallery) return;
-    const token = ++viewerToken;
-    const { title, items } = activeGallery;
-    const len = items.length;
-    viewerIndex = ((idx % len) + len) % len;
-    const item = items[viewerIndex];
+  function renderCaseMedia(idx, startAt = 0) {
+    const project = PROJECTS[activeProjectIdx];
+    if (!project) return;
+    const token = ++mediaToken;
+    const items = project.media;
+    activeMediaIdx = ((idx % items.length) + items.length) % items.length;
+    const item = items[activeMediaIdx];
 
-    viewerTitle.textContent = title || 'Preview';
-    viewerStep.textContent = len > 1 ? `${viewerIndex + 1} / ${len} · ${item.label}` : item.label;
-    viewerCap.textContent = item.alt || '';
-    viewerPrev.hidden = len <= 1;
-    viewerNext.hidden = len <= 1;
-
-    [...viewerPills.children].forEach((p, i) => {
-      p.setAttribute('aria-pressed', String(i === viewerIndex));
-    });
+    caseCap.textContent = item.alt || '';
+    [...caseMediaPills.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === activeMediaIdx)));
 
     if (item.type === 'video') {
-      viewerImg.hidden = true;
-      viewerVid.hidden = false;
-      viewerVid.poster = item.poster || '';
-      if (viewerVid.getAttribute('src') !== item.video) {
-        viewerVid.src = item.video;
+      setZoom(false);
+      caseZoom.hidden = true;
+      caseImg.hidden = true;
+      caseVid.hidden = false;
+      caseVid.poster = item.poster || '';
+      if (caseVid.getAttribute('src') !== item.video) {
+        caseVid.src = item.video;
       }
-      viewerVid.muted = false;
+      caseVid.muted = false;
       const seekAndPlay = () => {
-        if (token !== viewerToken || !viewer.open || viewerVid.hidden) return;
-        if (startAt > 0.25 && Number.isFinite(viewerVid.duration) && startAt < viewerVid.duration - 0.5) {
-          viewerVid.currentTime = startAt;
+        if (token !== mediaToken || !modal.open || caseVid.hidden) return;
+        if (startAt > 0.25 && Number.isFinite(caseVid.duration) && startAt < caseVid.duration - 0.5) {
+          caseVid.currentTime = startAt;
         } else if (startAt === 0) {
-          viewerVid.currentTime = 0;
+          caseVid.currentTime = 0;
         }
-        viewerVid.play().catch(() => {
-          if (token !== viewerToken || !viewer.open || viewerVid.hidden) return;
-          viewerVid.muted = true;
-          viewerVid.play().catch(() => {});
+        caseVid.play().catch(() => {
+          if (token !== mediaToken || !modal.open || caseVid.hidden) return;
+          caseVid.muted = true;
+          caseVid.play().catch(() => {});
         });
       };
-      if (viewerVid.readyState >= 1) seekAndPlay();
-      else viewerVid.addEventListener('loadedmetadata', seekAndPlay, { once: true });
+      if (caseVid.readyState >= 1) seekAndPlay();
+      else caseVid.addEventListener('loadedmetadata', seekAndPlay, { once: true });
     } else {
-      viewerVid.pause();
-      viewerVid.hidden = true;
-      viewerImg.hidden = false;
-      viewerImg.src = item.src;
-      viewerImg.alt = item.alt;
+      caseVid.pause();
+      caseVid.hidden = true;
+      caseImg.hidden = false;
+      caseZoom.hidden = false;
+      caseImg.src = item.src;
+      caseImg.alt = item.alt || project.title;
     }
   }
 
-  function openViewer(galleryObj, idx, startAt = 0) {
-    activeGallery = galleryObj;
-    viewerPills.replaceChildren();
-    if (galleryObj.items.length > 1) {
-      viewerPills.hidden = false;
-      galleryObj.items.forEach((it, i) => {
-        const pill = document.createElement('button');
-        pill.type = 'button';
-        pill.textContent = it.label;
-        pill.setAttribute('aria-pressed', String(i === idx));
-        pill.addEventListener('click', () => renderViewerItem(i));
-        viewerPills.appendChild(pill);
+  function renderCaseProject(projectIdx, startAt = 0, dir = 0) {
+    activeProjectIdx = ((projectIdx % PROJECTS.length) + PROJECTS.length) % PROJECTS.length;
+    const p = PROJECTS[activeProjectIdx];
+    setZoom(false);
+
+    if (dir !== 0 && !reduce) {
+      caseBody.classList.remove('is-slide-next', 'is-slide-prev');
+      void caseBody.offsetWidth;
+      caseBody.classList.add(dir > 0 ? 'is-slide-next' : 'is-slide-prev');
+    }
+
+    caseKicker.textContent = p.kicker;
+    caseTitle.textContent = p.title;
+    caseIndex.textContent = `${activeProjectIdx + 1} / ${PROJECTS.length}`;
+    caseTagline.textContent = p.tagline;
+
+    if (p.readings && p.readings.length) {
+      caseReadings.hidden = false;
+      caseReadings.replaceChildren(...p.readings.map((r) => {
+        const div = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = r.label;
+        dd.textContent = r.value;
+        div.append(dt, dd);
+        return div;
+      }));
+    } else {
+      caseReadings.hidden = true;
+      caseReadings.replaceChildren();
+    }
+
+    if (p.intro) {
+      caseIntro.hidden = false;
+      caseIntro.textContent = p.intro;
+    } else {
+      caseIntro.hidden = true;
+      caseIntro.textContent = '';
+    }
+
+    caseBullets.replaceChildren(...p.bullets.map((text) => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      return li;
+    }));
+
+    caseTags.replaceChildren(...p.tags.map((tag) => {
+      const li = document.createElement('li');
+      li.textContent = tag;
+      return li;
+    }));
+
+    caseStatus.innerHTML = '';
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const span = document.createElement('span');
+    const strong = document.createElement('strong');
+    strong.textContent = 'Status: ';
+    span.append(strong, document.createTextNode(p.status));
+    caseStatus.append(dot, span);
+
+    caseLinks.replaceChildren(...p.links.map((lk) => {
+      const a = document.createElement('a');
+      a.className = lk.primary ? 'btn btn-pink small' : 'btn btn-dark-ghost small';
+      a.href = lk.href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = lk.label;
+      a.insertAdjacentHTML('beforeend', extSvg);
+      return a;
+    }));
+
+    caseMediaPills.replaceChildren();
+    if (p.media.length > 1) {
+      caseMediaPills.hidden = false;
+      p.media.forEach((m, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = m.label;
+        btn.setAttribute('aria-pressed', String(i === 0));
+        btn.addEventListener('click', () => renderCaseMedia(i));
+        caseMediaPills.appendChild(btn);
       });
     } else {
-      viewerPills.hidden = true;
+      caseMediaPills.hidden = true;
     }
-    renderViewerItem(idx, startAt);
-    if (!viewer.open) viewer.showModal();
+
+    if (caseDetail) caseDetail.scrollTop = 0;
+    renderCaseMedia(0, startAt);
   }
 
-  viewerPrev.addEventListener('click', () => renderViewerItem(viewerIndex - 1));
-  viewerNext.addEventListener('click', () => renderViewerItem(viewerIndex + 1));
-  viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
-  viewer.addEventListener('close', stopViewerVideo);
-  document.addEventListener('keydown', (e) => {
-    if (!viewer.open || !activeGallery || activeGallery.items.length <= 1) return;
-    if (document.activeElement === viewerVid) return;
-    if (e.key === 'ArrowLeft') { e.preventDefault(); renderViewerItem(viewerIndex - 1); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); renderViewerItem(viewerIndex + 1); }
-  });
+  function openCaseModal(rawId, triggerEl = null, startAt = 0) {
+    const id = ALIASES[rawId] || rawId;
+    const idx = PROJECTS.findIndex((p) => p.id === id);
+    if (idx === -1 || !modal) return;
+    lastTriggerEl = triggerEl || document.activeElement;
+    renderCaseProject(idx, startAt, 0);
+    if (!modal.open) modal.showModal();
+  }
 
+  if (modal) {
+    casePrev.addEventListener('click', () => renderCaseProject(activeProjectIdx - 1, 0, -1));
+    caseNext.addEventListener('click', () => renderCaseProject(activeProjectIdx + 1, 0, 1));
+    if (caseZoom) {
+      caseZoom.addEventListener('click', () => {
+        if (!caseImg.hidden) setZoom(!caseBody.classList.contains('is-zoomed'));
+      });
+    }
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+    modal.addEventListener('close', () => {
+      mediaToken++;
+      caseVid.pause();
+      setZoom(false);
+      if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+        lastTriggerEl.focus({ preventScroll: true });
+      }
+      lastTriggerEl = null;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!modal.open || document.activeElement === caseVid) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); renderCaseProject(activeProjectIdx - 1, 0, -1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); renderCaseProject(activeProjectIdx + 1, 0, 1); }
+    });
+  }
+
+  // Tile hover video previews + click to open Case-Study Modal
   const formatTime = (s) => `0:${String(Math.min(59, Math.max(0, Math.floor(s)))).padStart(2, '0')}`;
 
-  document.querySelectorAll('.gallery').forEach((g) => {
-    const shotOpen = g.querySelector('.shot-open');
-    const shot = shotOpen.querySelector('img');
-    const previewVid = shotOpen.querySelector('.preview-video');
-    const durChip = shotOpen.querySelector('.yt-dur');
-    const barSpan = shotOpen.querySelector('.yt-bar span');
-    const buttons = [...g.querySelectorAll('.switcher button')];
-    const title = g.dataset.title || g.closest('article')?.querySelector('h3')?.textContent?.trim() || '';
-
-    const items = buttons.length
-      ? buttons.map((b) => ({
-          label: b.textContent.trim(),
-          type: b.dataset.type === 'video' ? 'video' : 'image',
-          video: b.dataset.video || '',
-          poster: b.dataset.poster || b.dataset.src,
-          src: b.dataset.src,
-          srcset: b.dataset.srcset || '',
-          alt: b.dataset.alt || '',
-        }))
-      : [{
-          label: title,
-          type: 'image',
-          src: shot.getAttribute('src'),
-          srcset: shot.getAttribute('srcset') || '',
-          alt: shot.alt || '',
-        }];
-
-    const galleryObj = { title, items };
-    let activeIndex = Math.max(0, buttons.findIndex((b) => b.getAttribute('aria-pressed') === 'true'));
+  projectTiles.forEach((tile) => {
+    const trigger = tile.querySelector('.tile-trigger');
+    const previewVid = tile.querySelector('.preview-video');
+    const durChip = tile.querySelector('.tile-dur');
+    const barSpan = tile.querySelector('.tile-progress span');
+    const projectId = tile.dataset.project;
     let hoverTimer = 0;
 
     function stopPreview(reset = true) {
@@ -325,7 +591,7 @@
       hoverTimer = 0;
       if (!previewVid) return;
       previewVid.pause();
-      shotOpen.classList.remove('is-playing');
+      tile.classList.remove('is-playing');
       if (reset) {
         if (barSpan) barSpan.style.width = '0%';
         if (durChip) durChip.textContent = 'DEMO · 0:16';
@@ -333,52 +599,55 @@
     }
 
     function startPreview() {
-      const current = items[activeIndex];
-      if (!previewVid || current.type !== 'video' || !fine || reduce) return;
+      if (!previewVid || !fine || reduce || (modal && modal.open)) return;
       if (!previewVid.getAttribute('src')) {
         previewVid.src = previewVid.dataset.src;
       }
       previewVid.muted = true;
       previewVid.play().then(() => {
-        if (!shotOpen.matches(':hover') || viewer.open) { previewVid.pause(); return; }
-        shotOpen.classList.add('is-playing');
+        if (!tile.matches(':hover') || (modal && modal.open)) { previewVid.pause(); return; }
+        tile.classList.add('is-playing');
       }).catch(() => {});
     }
 
     if (previewVid) {
       previewVid.addEventListener('timeupdate', () => {
-        if (!shotOpen.classList.contains('is-playing') || !previewVid.duration) return;
+        if (!tile.classList.contains('is-playing') || !previewVid.duration) return;
         const pct = Math.min(100, (previewVid.currentTime / previewVid.duration) * 100);
         if (barSpan) barSpan.style.width = `${pct}%`;
         if (durChip) durChip.textContent = `PREVIEW · ${formatTime(previewVid.currentTime)}`;
       });
 
-      shotOpen.addEventListener('pointerenter', () => {
-        if (items[activeIndex].type !== 'video' || !fine || reduce) return;
+      tile.addEventListener('pointerenter', () => {
+        if (!fine || reduce) return;
         clearTimeout(hoverTimer);
         hoverTimer = setTimeout(startPreview, 130);
       });
-      shotOpen.addEventListener('pointerleave', () => stopPreview(true));
+      tile.addEventListener('pointerleave', () => stopPreview(true));
     }
 
-    buttons.forEach((b, idx) => b.addEventListener('click', () => {
-      stopPreview(true);
-      activeIndex = idx;
-      const item = items[idx];
-      shot.src = item.src;
-      shot.srcset = item.srcset;
-      shot.alt = item.alt;
-      shotOpen.dataset.mode = item.type === 'video' ? 'video' : 'screen';
-      shotOpen.setAttribute('aria-label', item.type === 'video' ? `Play ${title} demo video or enlarge` : `Enlarge ${title} ${item.label} screenshot`);
-      buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-    }));
+    if (trigger) {
+      trigger.addEventListener('click', () => {
+        const resumeAt = previewVid && tile.classList.contains('is-playing') ? previewVid.currentTime : 0;
+        stopPreview(true);
+        openCaseModal(projectId, trigger, resumeAt);
+      });
+    }
+  });
 
-    shotOpen.addEventListener('click', () => {
-      const resumeAt = previewVid && shotOpen.classList.contains('is-playing') ? previewVid.currentTime : 0;
-      stopPreview(true);
-      openViewer(galleryObj, activeIndex, resumeAt);
+  // Hero proof chips open matching solo case-study modal directly (Project Z keeps #project-z anchor)
+  document.querySelectorAll('.proof-chip[data-project]').forEach((chip) => {
+    chip.addEventListener('click', (e) => {
+      e.preventDefault();
+      openCaseModal(chip.dataset.project, chip, 0);
     });
   });
+
+  // Deep-link support (?project=morplan)
+  const initialParam = new URLSearchParams(window.location.search).get('project');
+  if (initialParam && PROJECT_MAP.has(ALIASES[initialParam] || initialParam)) {
+    openCaseModal(initialParam, null, 0);
+  }
 
   // Copy email
   const copy = document.getElementById('copy-email');
@@ -474,7 +743,7 @@
   };
   targets.forEach((el) => {
     const i = [...el.parentElement.children].indexOf(el);
-    if (el.parentElement.matches('.fan-grid, .showcase-grid, .pz-grid, .about-grid')) {
+    if (el.parentElement.matches('.fan-grid, .studio-grid, .pz-grid, .about-grid')) {
       el.style.setProperty('--d', `${Math.min(i, 3) * 65}ms`);
     }
     el.classList.add('reveal');
@@ -541,11 +810,11 @@
 
   // Liquid Glass 3D cursor tilt + specular spotlight (.dark-band cards) & Magnetic CTAs
   const fine = window.matchMedia('(pointer: fine) and (hover: hover)').matches;
-  const viewerDialog = document.getElementById('viewer');
+  const caseDialog = document.getElementById('case-modal');
   if (fine) {
     document.querySelectorAll('.tilt').forEach((el) => {
       el.addEventListener('pointermove', (e) => {
-        if (viewerDialog && viewerDialog.open) return;
+        if (caseDialog && caseDialog.open) return;
         const r = el.getBoundingClientRect();
         const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
         const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
